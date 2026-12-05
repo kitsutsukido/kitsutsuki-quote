@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, ChevronRight, ChevronDown, Database, GripVertical } from "lucide-react";
+import { Plus, ChevronRight, ChevronDown, Database, GripVertical, LayoutDashboard, Library } from "lucide-react";
 import { useDragSort, arrayMove } from "../../lib/useDragSort.js";
 import { sortLots } from "../../lib/lotOrder.js";
 
@@ -45,22 +45,27 @@ export function Sidebar({ products, setProducts, projects, selectedId, selectedP
 
   return (
     <aside className="w-64 min-h-full border-r border-[var(--border)] bg-[var(--paper)] p-3">
-      <button
-        onClick={() => setView("dashboard")}
-        className={`w-full text-left text-sm px-2 py-2 rounded-md mb-1 ${
-          view === "dashboard" ? "bg-[var(--accent-soft)] text-[var(--accent)] font-medium" : "text-[var(--text)] hover:bg-[var(--paper)]"
-        }`}
-      >
-        ダッシュボード
-      </button>
-      <button
-        onClick={() => setView("masters")}
-        className={`w-full text-left text-sm px-2 py-2 rounded-md mb-3 flex items-center gap-1.5 ${
-          view === "masters" ? "bg-[var(--accent-soft)] text-[var(--accent)] font-medium" : "text-[var(--text)] hover:bg-[var(--paper)]"
-        }`}
-      >
-        <Database size={14} /> マスタ
-      </button>
+      {/* 画面のメニュー(ダッシュボード・マスタ)。下のシリーズ一覧と用途が違うので、白い枠で囲んで区切り線で分ける */}
+      <nav className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-1">
+        {[
+          { key: "dashboard", label: "ダッシュボード", Icon: LayoutDashboard },
+          { key: "masters", label: "マスタ", Icon: Database },
+        ].map(({ key, label, Icon }) => (
+          <button
+            key={key}
+            onClick={() => setView(key)}
+            className={`w-full text-left text-sm px-2 py-2 rounded-md flex items-center gap-2.5 ${
+              view === key ? "bg-[var(--accent-soft)] text-[var(--accent)] font-medium" : "text-[var(--text)] hover:bg-[var(--paper)]"
+            }`}
+          >
+            <Icon size={16} className="shrink-0" /> {label}
+          </button>
+        ))}
+      </nav>
+
+      <div className="mt-4 mb-2 border-t border-[var(--border)] pt-3 px-2 flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)] tracking-wider">
+        <Library size={13} /> シリーズ
+      </div>
 
       <div>
           {genres.map((genre) => {
