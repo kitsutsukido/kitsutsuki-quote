@@ -45,8 +45,8 @@ export function Sidebar({ products, setProducts, projects, selectedId, selectedP
 
   return (
     <aside className="w-64 min-h-full border-r border-[var(--border)] bg-[var(--paper)] p-3">
-      {/* 画面のメニュー(ダッシュボード・マスタ)。下のシリーズ一覧と用途が違うので、白い枠で囲んで区切り線で分ける */}
-      <nav className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-1">
+      {/* 画面のメニュー(ダッシュボード・マスタ)。下のシリーズ一覧とは用途が違うので、区切り線と枠で分ける */}
+      <nav>
         {[
           { key: "dashboard", label: "ダッシュボード", Icon: LayoutDashboard },
           { key: "masters", label: "マスタ", Icon: Database },
@@ -63,10 +63,12 @@ export function Sidebar({ products, setProducts, projects, selectedId, selectedP
         ))}
       </nav>
 
-      <div className="mt-4 mb-2 border-t border-[var(--border)] pt-3 px-2 flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)] tracking-wider">
-        <Library size={13} /> シリーズ
-      </div>
-
+      <div className="mt-3 border-t border-[var(--border)] pt-3">
+      {/* シリーズ一覧は白い枠で囲む */}
+      <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-1.5">
+        <div className="px-2 pt-1 pb-2 flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)] tracking-wider">
+          <Library size={13} /> シリーズ
+        </div>
       <div>
           {genres.map((genre) => {
             const genreProducts = products.filter((prod) => prod.genre === genre);
@@ -155,6 +157,8 @@ export function Sidebar({ products, setProducts, projects, selectedId, selectedP
             );
           })}
         </div>
+      </div>
+      </div>
 
       <button onClick={onCreateNew} className="mt-3 w-full text-sm px-3 py-2 border border-dashed border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--accent)] hover:border-[var(--accent)] rounded-md flex items-center justify-center gap-1">
         <Plus size={14} /> 新規商品を作成
